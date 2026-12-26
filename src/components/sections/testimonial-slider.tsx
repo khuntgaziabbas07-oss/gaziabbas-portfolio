@@ -127,7 +127,7 @@ function Card({ testimonial, depth }: { testimonial: Testimonial; depth: number 
         {!approved && (
           <p className="mb-8 flex items-center gap-2.5 self-start rounded-full bg-ink/10 px-4 py-2 text-[0.92rem]">
             <Hourglass className="size-4 text-champagne" strokeWidth={1.5} aria-hidden />
-            {quote ? "Proposed draft, pending client approval" : "Pending client approval"}
+            Pending client approval
           </p>
         )}
         {quote ? (

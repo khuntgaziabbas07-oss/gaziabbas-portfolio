@@ -2,8 +2,8 @@ import type { Testimonial } from "@/types";
 
 /**
  * Proposed wording, not verified quotations. While `approved` is false the
- * draft is labelled as pending, and its wording is left out of production
- * builds. Set `approved: true` once the person has agreed to the text.
+ * card is labelled as pending and the wording is withheld, on localhost and on
+ * the live site alike. Set `approved: true` once the person has agreed to the text.
  */
 const testimonialEntries: Testimonial[] = [
   {
@@ -26,5 +26,5 @@ const testimonialEntries: Testimonial[] = [
 
 /** Kept in its own file and imported by server components only, so withheld wording never reaches the browser. */
 export const testimonials: Testimonial[] = testimonialEntries.map((entry) =>
-  entry.approved || process.env.NODE_ENV !== "production" ? entry : { ...entry, quote: null },
+  entry.approved ? entry : { ...entry, quote: null },
 );

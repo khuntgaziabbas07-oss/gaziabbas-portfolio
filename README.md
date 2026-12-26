@@ -23,7 +23,7 @@ Social links set to `null` show as a dashed, unlinked icon until they have an ad
 
 `tech` in a project is for confirmed technologies; they appear as badges ahead of the scope.
 
-Testimonials with `approved: false` are proposed drafts. `npm run dev` shows the wording with a pending label; production builds keep the person and the label but leave the wording out. Set `approved: true` once the person has agreed to the text.
+Testimonials with `approved: false` are proposed drafts. Localhost and the live site both show the person and a pending label, without the wording. Set `approved: true` in `src/data/testimonials.ts` once the person has agreed to the text; it then appears everywhere after the next deployment.
 
 ## Search and sharing
 
