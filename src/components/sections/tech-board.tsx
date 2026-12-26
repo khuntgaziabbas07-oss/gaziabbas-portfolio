@@ -20,14 +20,13 @@ export function TechBoard({ technologies }: { technologies: TechnologyWithIcon[]
 
   return (
     <>
-      <div className="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-9 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading lines={["Technology Stack"]} enter="settle" />
-        <Reveal className="lg:shrink-0">
-          {/* One row from tablets up. On phones the width allows three and then two, in rows of near-equal length. */}
+        <Reveal className="sm:w-[17.5rem] sm:shrink-0">
           <div
             role="group"
             aria-label="Filter technologies"
-            className="glass mx-auto flex w-full max-w-[17.5rem] flex-wrap justify-center gap-1 rounded-[1.8rem] p-1.5 sm:mx-0 sm:w-fit sm:max-w-none sm:flex-nowrap sm:rounded-full"
+            className="glass flex flex-col gap-1 rounded-[1.8rem] p-1.5"
           >
             {filters.map((value) => (
               <button
@@ -36,7 +35,7 @@ export function TechBoard({ technologies }: { technologies: TechnologyWithIcon[]
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
                 className={cn(
-                  "relative isolate inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-[0.95rem] leading-none transition-colors duration-500 ease-out-expo sm:px-4.5 sm:text-base",
+                  "relative isolate flex h-11 w-full items-center justify-center rounded-full px-4.5 leading-none transition-colors duration-500 ease-out-expo",
                   filter === value ? "text-void" : "text-muted hover:bg-ink/8 hover:text-ink",
                 )}
               >
