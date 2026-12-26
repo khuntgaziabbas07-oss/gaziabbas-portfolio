@@ -1,9 +1,9 @@
 import type { Testimonial } from "@/types";
 
 /**
- * Proposed wording, not verified quotations. While `approved` is false the
- * card is labelled as pending and the wording is withheld, on localhost and on
- * the live site alike. Set `approved: true` once the person has agreed to the text.
+ * Published with each person's permission, so keep the wording exactly as they
+ * approved it. For a new entry, leave `approved: false` until the person agrees:
+ * its card is then labelled as pending and the wording is withheld everywhere.
  */
 const testimonialEntries: Testimonial[] = [
   {
@@ -12,7 +12,7 @@ const testimonialEntries: Testimonial[] = [
     context: "Photography website and dashboard",
     quote:
       "GaziAbbas Khunt did an excellent job understanding my requirements and translating them into a professional website experience. His attention to detail, willingness to improve the design and commitment to delivering quality work made the overall collaboration a great experience. I appreciate his technical approach and dedication throughout the project.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Kazim Noorani",
@@ -20,7 +20,7 @@ const testimonialEntries: Testimonial[] = [
     context: "Full stack development at Infigrity",
     quote:
       "GaziAbbas Khunt demonstrates a strong passion for development and a genuine willingness to learn and improve. He approaches technical challenges with a positive mindset, pays attention to implementation details and consistently works towards building quality digital solutions. His dedication and interest in modern technologies are valuable strengths.",
-    approved: false,
+    approved: true,
   },
 ];
 
