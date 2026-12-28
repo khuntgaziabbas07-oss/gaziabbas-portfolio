@@ -33,7 +33,7 @@ export function Education() {
         className="absolute inset-x-0 top-0 aspect-[4/3] bg-[linear-gradient(180deg,rgb(3_3_3/0.75),transparent_25%,transparent_60%,#030303)] sm:aspect-[16/9] lg:hidden"
       />
 
-      <div className="shell relative flex flex-col justify-center pb-24 max-lg:-mt-14 lg:min-h-[max(46rem,56vw)] lg:py-32">
+      <div className="shell relative flex flex-col justify-center pb-24 max-lg:-mt-14 lg:min-h-[clamp(46rem,56vw,72rem)] lg:py-32">
         <SectionHeading lines={["Academic", "Foundation"]} className="[text-shadow:0_2px_30px_#030303]" />
         <RevealGroup className="mt-10 max-w-[25rem]">
           <RevealItem>

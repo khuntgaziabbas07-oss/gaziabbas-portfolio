@@ -234,7 +234,7 @@ interface CarouselControlsProps {
 export function CarouselControls({ carousel, labels, noun, className, autoplay }: CarouselControlsProps) {
   const { active, moveBy, goTo } = carousel;
   return (
-    <div className={cn("flex items-center gap-3 sm:gap-5", className)}>
+    <div className={cn("flex items-center gap-3 max-[22rem]:gap-1 sm:gap-5", className)}>
       <ArrowButton direction="previous" label={`Previous ${noun}`} onClick={() => moveBy(-1)} />
       <div className="flex">
         {labels.map((label, i) => (
@@ -249,7 +249,7 @@ export function CarouselControls({ carousel, labels, noun, className, autoplay }
             <span
               className={cn(
                 "relative block h-0.5 overflow-clip rounded-full bg-ink/20 transition-[width] duration-700 ease-out-expo group-hover:bg-ink/45",
-                i === active ? "w-12 sm:w-16" : "w-5 sm:w-8",
+                i === active ? "w-12 max-[22rem]:w-8 sm:w-16" : "w-5 sm:w-8",
               )}
             >
               {autoplay?.running && i === active ? (

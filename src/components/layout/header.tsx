@@ -13,7 +13,7 @@ import { useActiveSection } from "@/lib/use-active-section";
 const trackedIds = navigation.map(({ id }) => id);
 const glide = { type: "spring", stiffness: 300, damping: 34 } as const;
 
-/** Three pieces resting on the page; once it moves they gather into one bar of glass. */
+/** Three pieces resting on the page, in line with its content; once it moves they gather into one bar of glass. */
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -23,15 +23,15 @@ export function Header() {
   useMotionValueEvent(scrollY, "change", (value) => setScrolled(value > 40));
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-2.5 pt-2.5 sm:px-4 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-(--gutter) pt-2.5 sm:pt-4">
       <motion.div
         data-reveal
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1.4, ease: easeOut, delay: 0.3 }}
         className={cn(
-          "pointer-events-auto relative mx-auto flex h-16 items-center justify-between gap-4 pl-4 pr-2.5 transition-[max-width] duration-1000 ease-out-expo sm:pl-6",
-          scrolled ? "max-w-[78rem]" : "max-w-[88rem]",
+          "pointer-events-auto relative flex h-16 items-center justify-between gap-4 transition-[padding] duration-1000 ease-out-expo",
+          scrolled && "pl-4 pr-2.5 sm:pl-6",
         )}
       >
         <span
@@ -66,7 +66,11 @@ export function Header() {
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            className="group grid size-12 place-items-center rounded-full xl:hidden"
+            className={cn(
+              "group grid size-12 place-items-center rounded-full transition-[margin] duration-1000 ease-out-expo xl:hidden",
+              // At rest the lines themselves, not the space around them, end where the content does.
+              !scrolled && "-mr-3",
+            )}
           >
             <span aria-hidden className="flex w-6 flex-col items-end gap-[7px]">
               <span className="h-px w-full bg-ink" />
@@ -139,7 +143,7 @@ function MobileMenu({ open, active, onClose }: MobileMenuProps) {
         initial={false}
         animate={open ? "visible" : "hidden"}
         variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: 0.08 } } }}
-        className="flex min-h-full flex-col px-6 pb-8 pt-6 sm:px-12"
+        className="flex min-h-full flex-col px-(--gutter) pb-8 pt-6"
       >
         <p className="font-serif text-[1.4rem]">{site.name}</p>
         <nav aria-label="Mobile" className="my-auto py-8">

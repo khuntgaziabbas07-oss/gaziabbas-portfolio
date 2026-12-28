@@ -39,7 +39,7 @@ export function About() {
             >
               <Photo
                 image={portrait}
-                sizes="(min-width: 1376px) 520px, (min-width: 1024px) 40vw, 92vw"
+                sizes="(min-width: 1920px) 700px, (min-width: 1024px) 40vw, 92vw"
                 className="object-[50%_12%] grayscale transition-[filter] duration-1000 group-hover:grayscale-0"
               />
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(20deg,rgb(3_3_3/0.75),transparent_45%,rgb(185_154_98/0.16))]" />
@@ -47,7 +47,7 @@ export function About() {
               <div aria-hidden className="absolute inset-0">
                 <Photo
                   image={{ ...portrait, alt: "" }}
-                  sizes="(min-width: 1376px) 520px, (min-width: 1024px) 40vw, 92vw"
+                  sizes="(min-width: 1920px) 700px, (min-width: 1024px) 40vw, 92vw"
                   className="object-[50%_12%] mask-cover mask-no-repeat mask-position-[50%_12%] [mask-image:var(--skin)]"
                   style={{ "--skin": skinMask }}
                 />

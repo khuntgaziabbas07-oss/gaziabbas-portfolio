@@ -20,13 +20,14 @@ export function TechBoard({ technologies }: { technologies: TechnologyWithIcon[]
 
   return (
     <>
-      <div className="flex flex-col gap-9 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-9">
         <SectionHeading lines={["Technology Stack"]} enter="settle" />
-        <Reveal className="sm:w-[17.5rem] sm:shrink-0">
+        {/* One row from tablets up, beside the heading or below it as the width allows; a full-width list on phones. */}
+        <Reveal className="max-sm:w-full">
           <div
             role="group"
             aria-label="Filter technologies"
-            className="glass flex flex-col gap-1 rounded-[1.8rem] p-1.5"
+            className="glass flex flex-col gap-1 rounded-[1.8rem] p-1.5 sm:flex-row sm:rounded-full"
           >
             {filters.map((value) => (
               <button
@@ -35,7 +36,7 @@ export function TechBoard({ technologies }: { technologies: TechnologyWithIcon[]
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
                 className={cn(
-                  "relative isolate flex h-11 w-full items-center justify-center rounded-full px-4.5 leading-none transition-colors duration-500 ease-out-expo",
+                  "relative isolate flex h-11 items-center justify-center whitespace-nowrap rounded-full px-4.5 leading-none sm:px-3.5 sm:text-[0.95rem] lg:px-4 xl:px-5 transition-colors duration-500 ease-out-expo",
                   filter === value ? "text-void" : "text-muted hover:bg-ink/8 hover:text-ink",
                 )}
               >

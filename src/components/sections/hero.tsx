@@ -25,10 +25,10 @@ export function Hero() {
   return (
     <section aria-label="Introduction" className="relative isolate overflow-clip">
       <Backdrop />
-      <PointerStage className="shell relative flex flex-col md:min-h-[min(48rem,100svh)] lg:min-h-[min(66rem,100svh)]">
+      <PointerStage className="shell relative flex flex-col md:grid md:min-h-[min(48rem,100svh)] md:grid-cols-[49fr_51fr] md:grid-rows-[1fr_auto] lg:min-h-[min(80rem,100svh)]">
         <Portrait />
 
-        <Recede distance={-70} className="relative z-10 flex flex-1 flex-col justify-center pb-12 max-md:-mt-4 max-md:text-center md:max-w-[62%] md:pb-14 md:pt-28 lg:max-w-none">
+        <Recede distance={-70} className="relative z-10 flex flex-col justify-center pb-12 max-md:-mt-4 max-md:text-center md:col-span-full md:row-start-1 md:max-w-[62%] md:pb-14 md:pt-28 lg:max-w-none">
           <LineReveal
             as="h1"
             delay={0.35}
@@ -76,22 +76,26 @@ function Backdrop() {
   );
 }
 
-/** The photograph has a dark ground of its own; its edges dissolve into the silk. */
+/**
+ * The photograph has a dark ground of its own; its edges dissolve into the silk.
+ * From tablets up its grid cell is a size container: the figure is measured against
+ * the real height of the introduction, so it keeps its proportion at any zoom level.
+ */
 function Portrait() {
   return (
     <Reveal
       onLoad
       from="fade"
-      className="relative mx-auto mt-16 w-[min(23rem,92vw)] md:absolute md:bottom-36 lg:bottom-0 md:right-0 md:mt-0 md:w-[48%] lg:right-[1%] lg:w-[min(49%,calc(min(66rem,100svh)*0.68))]"
+      className="relative mx-auto mt-16 w-full max-w-[23rem] md:col-start-2 md:row-start-1 md:-mb-10 md:-mr-[calc(var(--gutter)/2)] md:ml-0 md:mt-0 md:flex md:w-auto md:max-w-none md:items-end md:justify-end md:[container-type:size] lg:row-end-3 lg:mb-0"
     >
-      <figure>
+      <figure className="relative w-full md:w-[min(100cqw,68cqh)]">
         <Recede distance={90} scale={1.05}>
           <PointerLayer depth={-9}>
             <div className="mask-intersect [mask-image:linear-gradient(90deg,transparent,#000_20%,#000_82%,transparent),linear-gradient(transparent,#000_14%,#000_64%,transparent_97%)]">
               <div className="relative aspect-[1058/1430] overflow-clip">
                 <Photo
                   image={portrait}
-                  sizes="(min-width: 1280px) 680px, (min-width: 768px) 48vw, 92vw"
+                  sizes="(min-width: 2000px) 860px, (min-width: 1280px) 680px, (min-width: 768px) 51vw, 92vw"
                   className="object-top"
                   priority
                 />

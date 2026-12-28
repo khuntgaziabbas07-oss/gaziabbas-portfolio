@@ -75,6 +75,17 @@
 }
 
 @layer base {
+  /*
+   * One measure for the whole page. The content widens steadily with the
+   * viewport, so its proportions hold at every browser zoom level, and --gutter
+   * is what remains on either side. The header, every section and the footer
+   * take their left and right edges from it.
+   */
+  :root {
+    --content: min(28rem + 56vw, 108rem);
+    --gutter: max(1.25rem, 5vw, (100vw - var(--content)) / 2);
+  }
+
   html {
     background: var(--color-void);
     color-scheme: dark;
@@ -147,7 +158,7 @@
     font-size: 6.3vw;
   }
   @media (width >= 64rem) {
-    font-size: clamp(3.6rem, min(6.5vw, 12.6svh), 7rem);
+    font-size: clamp(3.6rem, min(6.5vw, 12.6svh), 8.75rem);
   }
 }
 
@@ -177,15 +188,13 @@
 }
 
 @utility text-section {
-  font-size: clamp(2.4rem, 1.3rem + 4vw, 5.25rem);
+  font-size: clamp(2.4rem, 1.3rem + 4vw, 6rem);
   line-height: 1;
 }
 
 @utility shell {
   width: 100%;
-  max-width: 86rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  padding-inline: var(--gutter);
 }
 
 @utility section-space {

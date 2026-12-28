@@ -64,8 +64,8 @@ export function Timeline({ entries }: { entries: ExperienceEntry[] }) {
                 {label}
               </p>
               {independent ? (
-                <h3 className="mt-8 inline-block rounded-xl bg-paper px-5 py-4">
-                  <ZorenoLogo className="w-52" displayWidth={208} />
+                <h3 className="mt-8 inline-block max-w-full rounded-xl bg-paper px-5 py-4">
+                  <ZorenoLogo className="w-52 max-w-full" displayWidth={208} />
                 </h3>
               ) : (
                 <h3 className="mt-8 font-display text-[clamp(2.2rem,1.7rem+1.9vw,3.4rem)]">{organisation}</h3>

@@ -66,7 +66,7 @@ export function ProjectSlider({ projects }: { projects: Project[] }) {
           are seen at once. The picture never grows taller than the screen can show. */}
       <div
         {...autoplay.pauseProps}
-        className="mt-10 xl:mt-[clamp(1.25rem,3.5svh,3rem)] xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-center xl:gap-10 2xl:gap-14 xl:pr-[max(4rem,calc((100vw-86rem)/2+4rem))] 2xl:grid-cols-[minmax(0,1fr)_26rem]"
+        className="mt-10 xl:mt-[clamp(1.25rem,3.5svh,3rem)] xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-center xl:gap-10 2xl:gap-14 xl:pr-(--gutter) 2xl:grid-cols-[minmax(0,1fr)_26rem]"
       >
         {/* The entrance only moves the pictures. It never hides them, so they show even if it does not play. */}
         <motion.div
@@ -89,7 +89,7 @@ export function ProjectSlider({ projects }: { projects: Project[] }) {
         </motion.div>
 
         {/* Every entry shares one grid cell, so the height never jumps between projects. */}
-        <div className="mx-auto mt-10 grid w-[90%] md:w-[82%] xl:m-0 xl:w-auto xl:items-center">
+        <div className="mx-(--gutter) mt-10 grid grid-cols-[minmax(0,1fr)] xl:m-0 xl:items-center">
           {projects.map((project, index) => (
             <ProjectInfo
               key={project.id}

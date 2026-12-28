@@ -18,7 +18,7 @@ export function Contact() {
     <section id="contact" className="relative isolate overflow-clip bg-[radial-gradient(90%_60%_at_50%_100%,#24180f,transparent)]">
       <LightDivider />
       <AmbientLight className="-bottom-60 -left-40 size-[68rem]" />
-      <div className="shell section-space grid gap-x-20 gap-y-14 lg:grid-cols-[5fr_6fr] lg:items-center">
+      <div className="shell section-space grid gap-x-20 gap-y-14 max-lg:grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
         <div>
           <SectionHeading lines={["Let’s Work", "Together"]}>
             <p>
@@ -37,7 +37,7 @@ export function Contact() {
                   {href ? (
                     <a
                       href={href}
-                      className="inline-block break-words py-1 text-lg underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink"
+                      className="inline-block py-1 text-[clamp(0.94rem,4.6vw,1.125rem)] [overflow-wrap:anywhere] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-ink"
                     >
                       {value}
                     </a>
